@@ -1,0 +1,110 @@
+h2{
+  margin-top: 20px;
+}
+
+.texto-multilinea {
+  white-space: pre-wrap;    /* Respeta saltos de línea y espacios */
+  word-wrap: break-word;    /* Rompe palabras largas */
+  overflow-wrap: break-word; /* Alternativa moderna */
+  word-break: break-word;   /* Para idiomas sin espacios */
+  font-size: xx-small;
+}
+
+.file{
+  opacity: 0;
+  width: 0.1px;
+  height: 0.1px;
+  position: absolute;
+}
+
+.label{
+  display: block;
+  position: relative;
+  width: 100px;
+  height: 50px;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 4px 7px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  cursor: pointer;
+  transition: transform .2s ease-out;
+  border: #000;
+  border-width: 5px;
+}
+
+input:hover + label,
+input:focus + label {
+  transform: scale(1.02);
+}
+
+input:focus + label {
+  transform: scale(0.98);
+}
+
+.div-encabezado{
+  margin-top: 15px;
+  margin-left: 25px;
+  margin-right: 25px;
+  width: auto;
+  height: auto;
+  border-radius: 5px;
+  background:linear-gradient(#e2e2e2, #cacaca);
+  box-shadow: 0 4px 7px rgba(0, 0, 0, 0.4);
+  display: flex;
+  border: #000;
+  border-width: 5px;
+  padding-left: 5px;
+  font-size: 15px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  color: #000;
+}
+
+.boton-exportar-pdf{
+  margin-top: 5px;
+  margin-right: 5px;
+  width: 5px;
+  height: 12px;
+  display: block;
+  border: none;
+  border-radius: 10px;
+  background: rgb(1, 161, 1);
+}
+
+.boton-contenido{
+  cursor: pointer;
+  margin-top: 5px;
+  margin-right: 5px;
+  width: 12px;
+  height: 12px;
+  border: none;
+  display: block;
+  border-radius: 10px;
+  position: relative;
+  background: #ffee00;
+}
+
+.boton-eliminar{
+  margin-top: 5px;
+  margin-right: 5px;
+  width: 5px;
+  height: 12px;
+  border: none;
+  display: block;
+  border-radius: 10px;
+  position: relative;
+  background: red;
+}
+
+.div-tabla{
+  width: auto;
+  border-radius: 20px;
+  background:#cacaca;
+  box-shadow: 0 4px 7px rgba(0, 0, 0, 0.4);
+  font-size: 15px;
+  padding-bottom: 5px;
+  margin: 20px;
+}

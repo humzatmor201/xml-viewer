@@ -1,0 +1,288 @@
+<div>
+  <div class="container text-center">
+      <h2>Visualizador XML</h2>
+  </div>
+    
+
+  <div class="container text-center" href="tags-lista.css">
+    <input type="file" id="dochandler" class="file" value="Subir XML" accept=".xml" (change)="extraerNombreArchivo($event)"/>
+    <label for="dochandler" class="label">Subir XML</label>
+    @for(xml of xmls; track xml.nombreArchivo; let idx = $index){
+      <div class="div-encabezado container">
+        <button [id]="idx" value="idx" class="boton-exportar-pdf" (click)="generarPdf(idx)"></button>
+        <button [id]="idx" value="idx" class="boton-contenido" (click)="colapsarContenido(idx)"></button>
+        <button [id]="idx" value="idx" class="boton-eliminar" (click)="eliminarFactura(idx)"></button>
+        {{xml.nombreArchivo}}
+      </div>
+      <details [id]=`detalles-${idx}`>
+        <summary class="file"></summary>
+      <div class="div-tabla">
+      @for(tag of xml.tags; track tag.tags){
+        @switch(tag.tipoTag){
+          @case("Comprobante"){
+            <div>
+              <h3>{{tag.tipoTag}}</h3>
+                <table id="xml" class="table align-middle table-hover">
+                  <thead>
+                    <th scope="col" style="font-size: larger; text-align: center; width: 50%;">Información</th>
+                    <th scope="col" style="font-size: larger; text-align: center">Contenido</th>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Condiciones de pago</th>
+                      <td scope="row">{{tag.condPago}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Exportación</th>
+                      <td scope="row">{{tag.exportacion}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Fecha y hora</th>
+                      <td scope="row">{{tag.fecha}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Folio</th>
+                      <td scope="row">{{tag.folio}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Forma de pago</th>
+                      <td scope="row">{{tag.formaPago}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Lugar de expedición</th>
+                      <td scope="row">{{tag.lugarExpedicion}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Método de pago</th>
+                      <td scope="row">{{tag.metodoPago}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Moneda</th>
+                      <td scope="row">{{tag.moneda}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Número de certificado</th>
+                      <td scope="row">{{tag.noCertificado}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Serie</th>
+                      <td scope="row">{{tag.serie}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Subtotal</th>
+                      <td scope="row">{{tag.subTotal}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Tipo de Comp.</th>
+                      <td scope="row">{{tag.tipoComp}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Total</th>
+                      <td scope="row">{{tag.total}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Versión</th>
+                      <td scope="row">{{tag.version}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Certificado</th>
+                      <td scope="row" class="texto-multilinea">{{tag.certificado}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Sello</th>
+                      <td scope="row" class="texto-multilinea">{{tag.sello}}</td>
+                    </tr>
+                  </tbody>
+                </table>
+            </div>
+          }
+          @case("Complemento"){
+            <div>
+              <h3>{{tag.tipoTag}}</h3>
+                <table class="table table-hover align-middle container text-center">
+                  <thead>
+                    <th scope="col" style="font-size: larger; text-align: center; width: 50%;">Información</th>
+                    <th scope="col" style="font-size: larger; text-align: center">Contenido</th>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Fecha y hora de timbrado</th>
+                      <td scope="row">{{tag.fechaTimbrado}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">No. de certificado del SAT</th>
+                      <td scope="row">{{tag.noCertSAT}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">RFC Prov. Cert.</th>
+                      <td scope="row">{{tag.rfcprovCert}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">UUID</th>
+                      <td scope="row">{{tag.uuid}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Versión</th>
+                      <td scope="row">{{tag.version}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Sello CFD</th>
+                      <td scope="row" class="texto-multilinea">{{tag.selloCFD}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Sello SAT</th>
+                      <td scope="row" class="texto-multilinea">{{tag.selloSAT}}</td>
+                    </tr>
+                  </tbody>
+                </table>
+            </div>
+          }
+          @case("Concepto"){
+            <div>
+              <h3>{{tag.tipoTag}}</h3>
+                <table class="table table-hover align-middle container text-center">
+                <thead>
+                  <th scope="col" style="font-size: larger; text-align: center; width: 50%;">Información</th>
+                  <th scope="col" style="font-size: larger; text-align: center">Contenido</th>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Cantidad</th>
+                    <td scope="row">{{tag.cantidad}}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Clave Producto Servicio</th>
+                    <td scope="row">{{tag.claveProdServ}}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Clave Unidad</th>
+                    <td scope="row">{{tag.claveUnidad}}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Descripción</th>
+                    <td scope="row">{{tag.descripcion}}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Importe</th>
+                    <td scope="row">{{tag.importe}}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">No. de ID</th>
+                    <td scope="row">{{tag.noID}}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Objeto imp.</th>
+                    <td scope="row">{{tag.objetoImp}}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Valor unitario</th>
+                    <td scope="row">{{tag.valorUnitario}}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Unidad</th>
+                    <td scope="row">{{tag.unidad}}</td>
+                  </tr>
+                    </tbody>
+              </table>
+            </div>
+            
+          }
+          @case("Receptor"){
+            <div>
+              <h3>{{tag.tipoTag}}</h3>
+                <table class="table table-hover align-middle container text-center">
+                <thead>
+                  <th scope="col" style="font-size: larger; text-align: center; width: 50%;">Información</th>
+                  <th scope="col" style="font-size: larger; text-align: center">Contenido</th>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Nombre</th>
+                    <td scope="row">{{tag.nombre}}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">RFC</th>
+                    <td scope="row">{{tag.rfc}}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Régimen fiscal</th>
+                    <td scope="row">{{tag.regimenFiscal}}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Uso de CFDI</th>
+                    <td scope="row">{{tag.usoCFDI}}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Domicilio fiscal</th>
+                    <td scope="row">{{tag.domicilioFiscal}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          }
+          @case("Emisor"){
+            <div>
+              <h3>{{tag.tipoTag}}</h3>
+                <table class="table table-hover align-middle container text-center">
+                <thead>
+                  <th scope="col" style="font-size: larger; text-align: center; width: 50%;">Información</th>
+                  <th scope="col" style="font-size: larger; text-align: center">Contenido</th>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">RFC</th>
+                    <td scope="row">{{tag.rfc}}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Nombre</th>
+                    <td scope="row">{{tag.nombre}}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Régimen fiscal</th>
+                    <td scope="row">{{tag.regimenFiscal}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          }
+          @case("Traslados"){
+            <div>
+              <h3>{{tag.tipoTag}}</h3>
+                <table class="table table-hover align-middle container text-center">
+                <thead>
+                  <th scope="col" style="font-size: larger; text-align: center; width: 50%;">Información</th>
+                  <th scope="col" style="font-size: larger; text-align: center">Contenido</th>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Base</th>
+                    <td scope="row">{{tag.base}}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Importe</th>
+                    <td scope="row">{{tag.importe}}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Impuesto</th>
+                    <td scope="row">{{tag.impuesto}}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Tasa o cuota</th>
+                    <td scope="row">{{tag.tasaOCuota}}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Tipo factor</th>
+                    <td scope="row">{{tag.tipoFactor}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          }
+        }
+      }
+      </div>
+      </details>
+      
+    }
+  </div>
+</div>
