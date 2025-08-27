@@ -5,18 +5,23 @@
     
 
   <div class="container text-center" href="tags-lista.css">
+    <!--Botón HTML para subir archivo XML y extraer su nombre-->
     <input type="file" id="dochandler" class="file" value="Subir XML" accept=".xml" (change)="extraerNombreArchivo($event)"/>
     <label for="dochandler" class="label">Subir XML</label>
+    <!--Sentencia for de Angular para recorrer array "xmls" y verificar actualizaciones del mismo, como elementos eliminados o nuevos-->
     @for(xml of xmls; track xml.nombreArchivo; let idx = $index){
+      <!--div que contiene el nombre del archivo y los botones de exportar a PDF, colapsar o expandir contenido y eliminar factura de la vista-->
       <div class="div-encabezado container">
         <button [id]="idx" value="idx" class="boton-exportar-pdf" (click)="generarPdf(idx)"></button>
         <button [id]="idx" value="idx" class="boton-contenido" (click)="colapsarContenido(idx)"></button>
         <button [id]="idx" value="idx" class="boton-eliminar" (click)="eliminarFactura(idx)"></button>
         {{xml.nombreArchivo}}
       </div>
+      <!--ID dinámico que se genera conforme al valor del elemento en el que se añade la instancia XML-->
       <details [id]=`detalles-${idx}`>
         <summary class="file"></summary>
       <div class="div-tabla">
+      <!--For que recorre el array "xmls" y despliega tablas en la vista con el formato correspondiente, dependiendo de la información que detecte-->
       @for(tag of xml.tags; track tag.tags){
         @switch(tag.tipoTag){
           @case("Comprobante"){

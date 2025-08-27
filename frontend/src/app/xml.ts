@@ -5,6 +5,7 @@ import { Emisor } from "./emisor";
 import { Receptor } from "./receptor";
 import { Traslados } from "./traslados";
 
+//Clase que instancia al XML como objeto, con sus atributos siendo las tags y características del mismo, como el nombre
 export class Xml {
     nombreArchivo!: string;
     tags: any[] = [];
@@ -15,6 +16,7 @@ export class Xml {
     receptor!: Receptor;
     traslados!: Traslados;
 
+    //Constructor que recorre el array "tags" e instancia las clases correspondientes según el contenido que encuentre
     constructor(nombreArchivo: string,
                 tags: any[])
     {   

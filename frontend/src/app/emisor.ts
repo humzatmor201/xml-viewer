@@ -6,6 +6,9 @@ export class Emisor extends Tag{
     regimenFiscal!: string;
 
     constructor(json: any){
+        //Validación sencilla de contenido de atributos
+        //Cada atributo tiene un operador ternario que verifica si el valor que recibe del backend es nulo o no
+        //Si es así, le asigna una cadena genérica "Información no disponible"
 
     super(json.tipoTag);
     this.nombre = json.nombre === null ? "Información no disponible" : json.nombre;

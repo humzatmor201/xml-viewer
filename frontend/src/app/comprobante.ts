@@ -19,6 +19,9 @@ export class Comprobante extends Tag{
     version!:string;
 
     constructor(json: any){
+        //Validación sencilla de contenido de atributos
+        //Cada atributo tiene un operador ternario que verifica si el valor que recibe del backend es nulo o no
+        //Si es así, le asigna una cadena genérica "Información no disponible"
     super(json.tipoTag);
     this.certificado = json.certificado === null ? "Información no disponible" : json.certificado;
     this.condPago = json.condPago === null ? "Información no disponible" : json.condPago;
